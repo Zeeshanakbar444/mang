@@ -279,9 +279,9 @@ export default function Residents() {
                             <div className="animate-pulse space-y-4">
                                 {[1, 2, 3].map(i => <div key={i} className="h-24 bg-white rounded-2xl border border-slate-100" />)}
                             </div>
-                        ) : residents.length === 0 ? (
+                        ) : (residents || []).length === 0 ? (
                             <div className="bg-white p-10 rounded-2xl border border-slate-200 text-center text-slate-400">No residents yet.</div>
-                        ) : residents.map(resident => (
+                        ) : (residents || []).map(resident => (
                             <div key={resident.id} className="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 hover:border-primary-200 transition-colors">
                                 <div className="flex items-center gap-4">
                                     <div className="w-12 h-12 bg-primary-50 rounded-full flex items-center justify-center text-primary-600">

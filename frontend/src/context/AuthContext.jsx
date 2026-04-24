@@ -17,7 +17,7 @@ export function AuthProvider({ children }) {
                 try {
                     // Fetch prisma profile
                     const response = await api.get(`/residents/${firebaseUser.uid}`);
-                    setProfile(response.data);
+                    setProfile(response.data.data || response.data);
                 } catch (err) {
                     console.error("Error fetching user profile:", err);
                 }

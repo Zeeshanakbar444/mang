@@ -12,8 +12,33 @@ export function useApi(endpoint) {
         try {
             setLoading(true);
             const response = await api.get(endpoint);
-            setData(response.data.data);
-            console.log(response.data)
+            // Robust result extraction:
+            // 1. Check if response.data itself is an array
+            // 2. Check if response.data.data is an array
+            // 3. Look for any key in response.data that holds an array (e.g. { residents: [...] })
+            let result = [];
+            if (Array.isArray(response.data)) {
+                result = response.data;
+            } else if (response.data && typeof response.data === 'object') {
+                if (Array.isArray(response.data.data)) {
+                    result = response.data.data;
+                } else {
+                    // Try to find any property that is an array
+                    const arrayKey = Object.keys(response.data).find(key => Array.isArray(response.data[key]));
+                    if (arrayKey) {
+                        result = response.data[arrayKey];
+                    } else if (response.data.data !== undefined) {
+                        // Fallback to .data if it exists but is not an array (e.g. a single object)
+                        result = response.data.data;
+                    } else {
+                        // Final fallback to the whole response data
+                        result = response.data;
+                    }
+                }
+            }
+
+            setData(result);
+            console.log("API Response parsed result:", result);
         } catch (err) {
             setError(err.message);
         } finally {
